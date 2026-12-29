@@ -8,7 +8,7 @@ SNAKE.EXE is a recreation of the classic Snake game, featuring its familiar game
 
 ## Running Locally
 
-Install Pygame:
+Install pygame through powershell or terminal:
 
 ```bash
 py -3.11 -m pip install pygame
