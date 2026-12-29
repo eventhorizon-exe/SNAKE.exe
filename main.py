@@ -1,5 +1,5 @@
 ## Main entry point for SNAKE.exe
-import pygame 
+import pygame
 import sys
 import settings
 from snake import draw_snake, change_direction, move
@@ -11,6 +11,7 @@ pygame.init()
 print("Display initialised:", pygame.display.get_init())
 
 #Display
+pygame.display.toggle_fullscreen()
 screen= pygame.display.set_mode((settings.WIDTH,settings.HEIGHT))
 pygame.display.set_caption("SNAKE.exe")
 running= True
@@ -27,7 +28,7 @@ while running:
     draw_logo(screen)
     draw_snake(screen)
     pygame.display.flip()
-    clock.tick(60)
+    clock.tick(10)
 
 pygame.quit()
 sys.exit()
