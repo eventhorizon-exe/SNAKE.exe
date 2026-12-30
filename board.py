@@ -1,3 +1,9 @@
+# board.py
+# Copyright (c) 2026 eventhorizon-exe
+#
+# This project is licensed under the MIT License.
+# See the LICENSE file for details.
+
 import pygame
 import settings
 def draw_background(screen):

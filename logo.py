@@ -1,3 +1,9 @@
+# logo.py
+# Copyright (c) 2026 eventhorizon-exe
+#
+# This project is licensed under the MIT License.
+# See the LICENSE file for details.
+
 #The logo of the game
 import pygame
 

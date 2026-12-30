@@ -1,3 +1,9 @@
+# settings.py
+# Copyright (c) 2026 eventhorizon-exe
+#
+# This project is licensed under the MIT License.
+# See the LICENSE file for details.
+
 #Settings and specs of the game
 COLS= 32
 ROWS= 18

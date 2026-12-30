@@ -1,3 +1,9 @@
+# snake.py
+# Copyright (c) 2026 eventhorizon-exe
+#
+# This project is licensed under the MIT License.
+# See the LICENSE file for details.
+
 #Snake's first sprite and movement logic
 import pygame
 import settings
