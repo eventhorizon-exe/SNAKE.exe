@@ -33,7 +33,9 @@ pygame.display.set_caption("SNAKE.exe")
 running= True
 
 clock = pygame.time.Clock()
+tick = 0
 while running:
+    tick += 1
     for event in pygame.event.get():
            if event.type == pygame.QUIT:
                running=False
@@ -46,7 +48,7 @@ while running:
         move()
     draw_background(screen)
     draw_logo(screen)
-    draw_snake(screen)
+    draw_snake(screen, tick)
     pygame.display.flip()
     clock.tick(10)
 

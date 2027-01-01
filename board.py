@@ -7,14 +7,13 @@
 import pygame
 import settings
 def draw_background(screen):
-    screen.fill((0, 0, 0))
-    pygame.draw.line(screen, settings.GRID_COLOUR, (0, 0), (settings.WIDTH, 0), 2)
-    pygame.draw.line(screen, settings.GRID_COLOUR, (0, 0), (0, settings.HEIGHT), 2)
+    screen.fill(settings.BG_SAND)
+    
     for i in range(settings.COLS + 1):
         x = i * settings.SIZE
         pygame.draw.line(
             screen,
-            settings.GRID_COLOUR,
+            settings.GRID_LINE,
             (x, 0),
             (x, settings.HEIGHT),
             1,
@@ -23,7 +22,7 @@ def draw_background(screen):
         y = i * settings.SIZE
         pygame.draw.line(
             screen,
-            settings.GRID_COLOUR,
+            settings.GRID_LINE,
             (0, y),
             (settings.WIDTH, y),
             1,
