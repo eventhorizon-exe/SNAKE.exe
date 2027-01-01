@@ -18,16 +18,6 @@ Run the game:
 ```bash
 py -3.11 main.py
 ```
-## Controls
-
-| Key | Action |
-| --- | --- |
-| Arrow keys | Move the snake |
-
-## Roadmap
-
-- [ ] Add levels
-- [ ] Add unlockable sprites for each level
 
 ## Development Status
 
