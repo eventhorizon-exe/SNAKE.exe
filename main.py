@@ -17,6 +17,7 @@ from logo import draw_logo
 # Game states
 MENU = "menu"
 PLAYING = "playing"
+SETTINGS = "settings"
 
 game_state = MENU
 
@@ -36,19 +37,29 @@ clock = pygame.time.Clock()
 tick = 0
 while running:
     tick += 1
+
     for event in pygame.event.get():
-           if event.type == pygame.QUIT:
-               running=False
-           if event.type == pygame.KEYDOWN:
-               if game_state == MENU:
-                   game_state = PLAYING
-               else:
-                   change_direction(event.key)
-    if game_state == PLAYING:
-        move()
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if game_state == MENU and menu.play_button.collidepoint(event.pos):
+                game_state = PLAYING
+
+        if event.type == pygame.KEYDOWN:
+            if game_state == PLAYING:
+                change_direction(event.key)
+
     draw_background(screen)
-    draw_logo(screen)
-    draw_snake(screen, tick)
+
+    if game_state == MENU:
+        draw_logo(screen)
+        menu.draw_menu(screen)
+
+    elif game_state == PLAYING:
+        move()
+        draw_snake(screen, tick)
+
     pygame.display.flip()
     clock.tick(10)
 
