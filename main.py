@@ -4,12 +4,12 @@
 # This project is licensed under the MIT License.
 # See the LICENSE file for details.
 #.................................................................................................................
-
-## Main entry point for SNAKE.exe
+#Imports
 import pygame
 import sys
 import settings
 import menu
+
 from snake import draw_snake, change_direction, move
 from board import draw_background
 from logo import draw_logo
@@ -17,59 +17,76 @@ from logo import draw_logo
 # Game states
 MENU = "menu"
 PLAYING = "playing"
-SETTINGS = "settings"
+SKINS = "skins"
 
 game_state = MENU
 
-#Initialisation
+# Initialisation
 pygame.init()
-print("Display initialised:", pygame.display.get_init())
 
-#Display
+# Display
 screen = pygame.display.set_mode(
     (settings.WIDTH, settings.HEIGHT),
     pygame.RESIZABLE
 )
-pygame.display.set_caption("SNAKE.exe")
-running= True
 
+pygame.display.set_caption("SNAKE.exe")
+
+running = True
 clock = pygame.time.Clock()
 tick = 0
-while running:
-    tick += 1
 
+# Main game loop
+while running:
+
+    tick += 1
+    click_pos = None
+
+    # Event handling
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             running = False
 
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if game_state == MENU and menu.play_button.collidepoint(event.pos):
-                game_state = PLAYING
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                click_pos = event.pos
 
-        if event.type == pygame.KEYDOWN:
+        elif event.type == pygame.KEYDOWN:
             if game_state == PLAYING:
                 change_direction(event.key)
 
+    # Drawing
     draw_background(screen)
 
     if game_state == MENU:
+
         draw_logo(screen)
-        menu.draw_menu(screen)
+
+        action = menu.draw_menu(screen, click_pos)
+
+        if action == "NEW_GAME":
+            game_state = PLAYING
+
+        elif action == "SKINS":
+            game_state = SKINS
 
     elif game_state == PLAYING:
+
         move()
         draw_snake(screen, tick)
+
+    elif game_state == SKINS:
+
+        # Skins screen will be implemented separately
+        pass
 
     pygame.display.flip()
     clock.tick(10)
 
+# Quit
 pygame.quit()
 sys.exit()
-            
-    
-
-
-    
 
     
 
