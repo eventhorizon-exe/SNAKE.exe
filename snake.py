@@ -1,24 +1,43 @@
-
 # snake.py
 # Copyright (c) 2026 eventhorizon-exe
 #
 # This project is licensed under the MIT License.
 # See the LICENSE file for details.
 
-# Snake movement and body logic.
-
 import pygame
+import random
 import settings
-import skin_viper
+import skin_saw_scaled_viper as skin_viper
 
 body = [(5, 9), (4, 9), (3, 9)]  # head first
 direction = (1, 0)               # moving right
+food = (
+    random.randrange(settings.COLS),
+    random.randrange(settings.ROWS)
+)
 
+#Food generation
+def draw_food(screen):
+    x, y = food
+
+    pygame.draw.circle(
+        screen,
+        settings.FOOD_COLOR,
+        (
+            x * settings.SIZE + settings.SIZE // 2,
+            y * settings.SIZE + settings.SIZE // 2
+        ),
+        settings.SIZE // 3
+    )
 
 def move():
     x, y = body[0]
     dx, dy = direction
-    body.insert(0, (x + dx, y + dy))
+
+    new_x = (x + dx) % settings.COLS
+    new_y = (y + dy) % settings.ROWS
+
+    body.insert(0, (new_x, new_y))
     body.pop()
 
 

@@ -9,8 +9,9 @@ import pygame
 import sys
 import settings
 import menu
+import skins
 
-from snake import draw_snake, change_direction, move
+from snake import draw_snake, change_direction, move, draw_food
 from board import draw_background
 from logo import draw_logo
 
@@ -36,6 +37,9 @@ running = True
 clock = pygame.time.Clock()
 tick = 0
 
+current_skin = skins.get_selected_skin()
+skin_background = skins.load_background(current_skin)
+
 # Main game loop
 while running:
 
@@ -47,7 +51,9 @@ while running:
 
         if event.type == pygame.QUIT:
             running = False
-
+        elif event.type == pygame.VIDEORESIZE:
+            settings.COLS = event.w // settings.SIZE
+            settings.ROWS = event.h // settings.SIZE
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
                 click_pos = event.pos
@@ -56,8 +62,16 @@ while running:
             if game_state == PLAYING:
                 change_direction(event.key)
 
+  
     # Drawing
-    draw_background(screen)
+    if game_state == PLAYING:
+        background = pygame.transform.scale(
+            skin_background,
+            screen.get_size()
+        )
+        screen.blit(background, (0, 0))
+    else:
+        draw_background(screen)
 
     if game_state == MENU:
 
@@ -75,10 +89,10 @@ while running:
 
         move()
         draw_snake(screen, tick)
-
+        draw_food(screen)
+    
     elif game_state == SKINS:
 
-        # Skins screen will be implemented separately
         pass
 
     pygame.display.flip()
