@@ -4,65 +4,32 @@ This repository contains Python scripts for a recreation of the classic Snake ga
 
 ## Introduction
 
-A desktop implementation of the classic Snake game, developed in Python using Pygame.
+SNAKE.exe is a recreation of the classic Snake game, featuring its familiar gameplay mechanics. I aim to introduce additional sprites that can be unlocked at each successive level. Contributions and suggestions are welcome!
 
-SNAKE.exe aims to recreate the familiar gameplay experience while introducing custom visual elements and additional features.
-
-## Technologies
-
-1. Python 3.11
-
-2. Pygame 2.6.1
-
-3. Git ()
-
-## Installation
+## Setup
 
 Clone the repository:
 
-
+```powershell
 git clone https://github.com/eventhorizon-exe/SNAKE.exe.git
+```
 
 Navigate to the project directory:
-
+```powershell
 cd SNAKE.exe
+```
 
-Install the required dependency:
-
+Install the dependency:
+```powershell
 py -3.11 -m pip install pygame==2.6.1
+```
+## Execution
 
-Running the Game
-
-Execute the following command:
-
+Run the game from the project directory:
+```powershell
 py -3.11 main.py
+```
+## Development Status
 
-Development
+Currently under development.
 
-SNAKE.exe is an ongoing development project. Features, gameplay mechanics and visual elements may change as development progresses.
-
-Contributing
-
-Contributions and suggestions are welcome.
-
-Fork the repository.
-
-Create a separate branch for your changes.
-
-Implement and test your modifications.
-
-Commit your changes with a descriptive message.
-
-Submit a Pull Request.
-
-Please keep contributions relevant to the project and maintain readable, organised code with proper comments.
-
-License
-
-Distributed under the MIT License. See LICENSE for more information.
-
-Author
-
-eventhorizon-exe
-
-GitHub: @eventhorizon-exe
